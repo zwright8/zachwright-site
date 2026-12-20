@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Eryn Lasgalen’s fleet | WrightOps</title>
+  <meta name="description" content="See how many AI agents are working at Eryn Lasgalen, explore recent activity, and track reviewed reports, completed work orders and website checks.">
+  <link rel="canonical" href="https://zachwright.xyz/work">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/work/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <script type="module" src="/work/activity.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="shell">
+      <a class="brand" href="/"><span aria-hidden="true">W</span>WrightOps</a>
+      <a class="back" href="/"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Back to home</a>
+    </nav>
+  </header>
+  <main>
+    <section class="shell overview" aria-labelledby="title">
+      <div class="heading">
+        <div><p class="kicker">AI agent activity</p>
+          <h1 id="title">Eryn Lasgalen’s <em>fleet</em></h1></div>
+        <div class="status" role="status"><span id="signal">Awaiting data</span><span id="as-of"></span></div>
+      </div>
+      <noscript>Enable JavaScript to see current totals, or <a href="https://erynlasgalen.com/api/activity">read the public data</a>.</noscript>
+      <dl class="stats">
+        <div><dt>Active agents</dt><dd id="active">—</dd><dd>At last update</dd></div>
+        <div><dt>Runs started</dt><dd id="starts">—</dd><dd>Last hour</dd></div>
+        <div><dt>Agent minutes</dt><dd id="minutes">—</dd><dd>Last hour</dd></div>
+      </dl>
+      <section class="history" aria-labelledby="history-title">
+        <div class="heading">
+          <div><h2 id="history-title">Agent starts</h2><p id="summary">Recorded by the Eryn Lasgalen fleet</p></div>
+          <div role="group" aria-label="Chart range" class="ranges">
+            <button data-range="hour" aria-pressed="true">1 hour</button>
+            <button data-range="day" aria-pressed="false">24 hours</button>
+          </div>
+        </div>
+        <div id="plot">
+          <div id="grid" aria-hidden="true"></div>
+          <div id="bars" role="slider" aria-label="Explore agent starts by time" aria-orientation="horizontal" aria-valuemin="1" aria-valuemax="60" aria-valuenow="60" aria-disabled="true"></div>
+          <div id="times" aria-hidden="true"></div>
+          <output id="point" hidden></output>
+          <p id="empty">Waiting for the first reading</p>
+        </div>
+        <div class="caption"><span id="interval">One bar per minute</span><span>Local time</span></div>
+      </section>
+    </section>
+    <section class="light-surface">
+      <div class="shell operations">
+        <div class="heading"><h2 class="display">Business operations</h2><p id="counted">All-time totals · Updated hourly</p></div>
+        <dl class="outcomes">
+          <div><dt>Reports reviewed</dt><dd id="reports">—</dd><dd>Internal reports that passed independent review.</dd></div>
+          <div><dt>Changes submitted</dt><dd id="proposals">—</dd><dd>Documents submitted for inclusion in company records.</dd></div>
+          <div><dt>Work orders closed</dt><dd id="closed">—</dd><dd>Orders closed after the final document was verified.</dd></div>
+        </dl>
+        <div class="checks">
+          <h3>Website checks</h3>
+          <p id="availability">Checking the company and hosting pages every 15 minutes.</p>
+        </div>
+        <details>
+          <summary>How we count and what we keep private</summary>
+          <p>The fleet reports every 30 seconds. Business totals refresh hourly. Each active agent is one run marked in progress, up to five minutes after it started. Short runs can begin and finish between readings. A delayed reading hides the active count.</p>
+          <p>The chart includes every start in the last 60 or 1,440 complete minutes, including reviews, retries and runs that stopped early. Two agents working for one minute each add two agent minutes. We round combined time to the nearest minute.</p>
+          <p>Business totals cover internal work since tracking began in December 2026. A work order can appear at several stages. These numbers do not measure customers, revenue or sales. Website checks count successful responses from Eryn Lasgalen’s homepage and hosting page over the past seven days, at 15-minute intervals. Missed checks are excluded.</p>
+          <p>Only aggregate numbers are shared. Work descriptions, files, identities, client relationships and financial details stay private. <a href="https://erynlasgalen.com/api/activity">View the public data</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><a href="/">WrightOps</a><a href="https://erynlasgalen.com/">Eryn Lasgalen LLC ↗</a></footer>
+</body>
+</html>

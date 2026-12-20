@@ -580,7 +580,14 @@ if (bountyFreeToolCtaCount < 2) {
   );
 }
 
+if (!app.includes('href="/work"') || !sitemap.includes("<loc>https://zachwright.xyz/work</loc>")) {
+  failures.push("Fleet dashboard must be linked from the homepage and sitemap.");
+}
+
 for (const file of [
+  "work/index.html",
+  "work/styles.css",
+  "work/activity.js",
   "robots.txt",
   "sitemap.xml",
   "llms.txt",
@@ -641,7 +648,7 @@ console.log(
       bountyEmailScopeCtas: bountyEmailScopeCtaCount,
       preflightCtas: preflightCtaCount,
       bountyFreeToolCtas: bountyFreeToolCtaCount,
-      publicAssets: 13,
+      publicAssets: 16,
     },
     null,
     2,

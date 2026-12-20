@@ -354,6 +354,7 @@ function Navbar() {
           <a href="#offers">Offers</a>
           <a href="#bounty-review">Bounty review</a>
           <a href="#proof">Proof</a>
+          <a href="/work">Live work</a>
           <a href="#faq">FAQ</a>
         </div>
 
@@ -1104,6 +1105,7 @@ function Footer() {
           </div>
           <div>
             <strong>Verify</strong>
+            <a href="/work">Eryn Lasgalen’s fleet</a>
             <ExternalLink href={GITHUB_ORG_URL}>WrightOps on GitHub</ExternalLink>
             <ExternalLink href={AUDITOR_RELEASE_URL}>Public release</ExternalLink>
             <ExternalLink href={AUDITOR_CI_URL}>Hosted CI run</ExternalLink>

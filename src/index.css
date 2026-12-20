@@ -1692,6 +1692,12 @@ footer {
   text-transform: uppercase;
 }
 
+@media (min-width: 821px) and (max-width: 1020px) {
+  .site-nav { gap: 1rem; }
+  .nav-links { gap: 1rem; white-space: nowrap; }
+  .site-nav .brand-lockup small { display: none; }
+}
+
 @media (max-width: 1050px) {
   .hero-grid {
     min-height: auto;
