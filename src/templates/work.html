@@ -1,29 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
-  <title>Eryn Lasgalen’s fleet | WrightOps</title>
+  <!-- common -->
+  <title>Eryn Lasgalen’s fleet — Zach Wright</title>
   <meta name="description" content="See how many AI agents are working at Eryn Lasgalen, explore recent activity, and track reviewed reports, completed work orders and website checks.">
   <link rel="canonical" href="https://zachwright.xyz/work">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="/work/styles.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="/work/dashboard.css">
   <script type="module" src="/work/activity.js"></script>
 </head>
 <body>
-  <header>
-    <nav class="shell">
-      <a class="brand" href="/"><span aria-hidden="true">W</span>WrightOps</a>
-      <a class="back" href="/"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" aria-hidden="true"><path d="M18 10H2m7-7-7 7 7 7"/></svg> Back to home</a>
-    </nav>
-  </header>
-  <main>
+  <!-- navigation -->
+  <main id="main" class="dashboard">
     <section class="shell overview" aria-labelledby="title">
       <div class="heading">
-        <div><p class="kicker">AI agent activity</p>
-          <h1 id="title">Eryn Lasgalen’s <em>fleet</em></h1></div>
+        <div><p class="kicker"><a href="https://erynlasgalen.com/">Eryn Lasgalen LLC ↗</a> / Live work</p>
+          <h1 id="title">Eryn Lasgalen’s fleet</h1></div>
         <div class="status" role="status"><span id="signal">Awaiting data</span><span id="as-of"></span></div>
       </div>
       <noscript>Enable JavaScript to see current totals, or <a href="https://erynlasgalen.com/api/activity">read the public data</a>.</noscript>
@@ -63,15 +55,15 @@
           <p id="availability">Checking the company and hosting pages every 15 minutes.</p>
         </div>
         <details>
-          <summary>How we count and what we keep private</summary>
+          <summary>How the fleet is measured</summary>
           <p>The fleet reports every 30 seconds. Business totals refresh hourly. Each active agent is one run marked in progress, up to five minutes after it started. Short runs can begin and finish between readings. A delayed reading hides the active count.</p>
-          <p>The chart includes every start in the last 60 or 1,440 complete minutes, including reviews, retries and runs that stopped early. Two agents working for one minute each add two agent minutes. We round combined time to the nearest minute.</p>
+          <p>The chart includes every start in the last 60 or 1,440 complete minutes, including reviews, retries and runs that stopped early. Two agents working for one minute each add two agent minutes. The chart rounds combined time to the nearest minute.</p>
           <p>Business totals cover internal work since tracking began in December 2026. A work order can appear at several stages. These numbers do not measure customers, revenue or sales. Website checks count successful responses from Eryn Lasgalen’s homepage and hosting page over the past seven days, at 15-minute intervals. Missed checks are excluded.</p>
           <p>Only aggregate numbers are shared. Work descriptions, files, identities, client relationships and financial details stay private. <a href="https://erynlasgalen.com/api/activity">View the public data</a>.</p>
         </details>
       </div>
     </section>
   </main>
-  <footer class="shell"><a href="/">WrightOps</a><a href="https://erynlasgalen.com/">Eryn Lasgalen LLC ↗</a></footer>
+  <!-- footer -->
 </body>
 </html>

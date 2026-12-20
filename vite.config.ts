@@ -1,35 +1,33 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import { cpSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
-
-const legacyStaticEntries = [
-  "updates",
-  "products",
-  "research",
-  "assets",
-  "dashboard.html",
-  "dashboard-data.json",
-];
-
-function copyLegacyStatic() {
-  return {
-    name: "copy-legacy-static",
-    apply: "build" as const,
-    closeBundle() {
-      const outputDir = resolve(__dirname, "dist");
-
-      for (const entry of legacyStaticEntries) {
-        const source = resolve(__dirname, entry);
-
-        if (existsSync(source)) {
-          cpSync(source, resolve(outputDir, entry), { recursive: true });
-        }
-      }
-    },
-  };
-}
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { pages, layout } from './scripts/pages.mjs';
 
 export default defineConfig({
-  plugins: [react(), copyLegacyStatic()],
+  plugins: [react(), {
+    name: 'personal-site',
+    transformIndexHtml: { order:'pre', handler: html => layout(html) },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        req.url = req.url?.replace(/^\/(check|work)(?=\?|$)/, '/$1/index.html');
+        next();
+      });
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = new URL(req.url || '/', 'http://localhost').pathname;
+        const body = pages.get(path.replace(/^\//, '').replace(/\/$/, '/index.html')) ??
+          pages.get(path.slice(1) + '/index.html');
+        if (!body) {
+          req.url = req.url?.replace(/^\/check(?=\?|$)/, '/check/index.html');
+          return next();
+        }
+        res.setHeader('Content-Type','text/html; charset=utf-8');
+        res.end(body);
+      });
+    },
+    generateBundle() {
+      for (const [fileName, source] of pages) this.emitFile({type:'asset', fileName, source});
+    }
+  }],
+  build: { rolldownOptions: {input: ['index.html','check/index.html']} }
 });

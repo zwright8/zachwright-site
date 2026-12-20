@@ -1,9 +1,10 @@
 const expectedMarkers = [
-    "WrightOps",
-    "Free Agent-Ready Repository Preflight",
+    "Zach Wright",
+    "Builder &amp; operator",
     "https://zachwright.xyz/",
-    "https://zachwright.xyz/og.png",
-    "id=\"root\""
+    "https://zachwright.xyz/media/orbit.jpg",
+    'href="/work"',
+    'id="projects"'
 ];
 
 const previewUrl = process.env.PREVIEW_URL || process.argv[2];

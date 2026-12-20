@@ -8,5 +8,62 @@
       "path": "/api/newsletter/send-weekly",
       "schedule": "0 15 * * 1"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/agent-ready-fix-plan/:rest*",
+      "destination": "/check",
+      "permanent": false
+    },
+    {
+      "source": "/agent-ready-instructions-pr/:rest*",
+      "destination": "/check",
+      "permanent": false
+    },
+    {
+      "source": "/agent-ready-repository-audit/:rest*",
+      "destination": "/check",
+      "permanent": false
+    },
+    {
+      "source": "/agents-md-vs-claude-md/:rest*",
+      "destination": "/check",
+      "permanent": false
+    },
+    {
+      "source": "/ai-agent-cost-reliability-snapshot/:rest*",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/bounty-go-no-go-review/:rest*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/products/:rest*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/research/:rest*",
+      "destination": "/updates/",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard.html",
+      "destination": "/work",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/check",
+      "destination": "/check/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work/index.html"
+    }
   ]
 }
