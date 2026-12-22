@@ -108,6 +108,6 @@ dialog .terms{margin-top:14px}
  .example{font-size:.84rem;gap:6px}.example svg{width:17px}
  .intro{max-width:32ch;font-size:1.035rem}.terms{max-width:100%;margin:auto;text-wrap:balance}
 }
-@media(max-width:410px){nav>a{display:none}.actions{gap:11px}.actions .primary{padding-inline:16px;font-size:.93rem}.example{font-size:.81rem}}
+@media(max-width:410px){nav>a[href="#faq"]{display:none}.actions{gap:11px}.actions .primary{padding-inline:16px;font-size:.93rem}.example{font-size:.81rem}}
 @media(max-width:350px){.brand{font-size:1.5rem}.brand img{width:29px}.outline{padding:0 11px}.actions{flex-direction:column;gap:8px}h1{font-size:14.8vw}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

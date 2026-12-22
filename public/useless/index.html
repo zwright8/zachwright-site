@@ -15,12 +15,12 @@
 <link rel="icon" href="/useless/mark.svg">
 <link rel="preload" href="/useless/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/useless/style.css">
-<script src="/useless/app.js" type="module"></script>
+<script src="/useless/app.js?v=live1" type="module"></script>
 </head>
 <body>
 <header class="wrap">
  <a class="brand" href="/useless" aria-label="Useless home"><img src="/useless/mark.svg" width="44" height="44" alt="">Useless<span>.</span></a>
- <nav aria-label="Main"><button class="desktop" data-action="sample">Sample email</button><a href="#faq">FAQ</a><button class="outline" data-action="manage">Manage preview</button></nav>
+ <nav aria-label="Main"><button class="desktop" data-action="sample">Sample email</button><a href="#faq">FAQ</a><a class="outline" href="https://billing.stripe.com/p/login/bJe6oGasYeo3gDqeZzdEs00" data-action="manage">Manage subscription</a></nav>
 </header>
 <main>
  <section class="hero wrap" aria-labelledby="title">
@@ -29,11 +29,11 @@
    <h1 id="title">Pay $1.<br><span>Get nothing.</span></h1>
    <p class="intro">Every month, we’ll send you one email confirming that absolutely nothing happened.</p>
    <div class="actions">
-    <button class="primary" data-action="join" disabled>Try the $1 subscription</button>
+    <button class="primary" data-action="join" disabled>Subscribe for $1/month</button>
     <button class="example" data-action="sample"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>See the email</button>
    </div>
-   <p class="terms">Free preview. No card, no charges, no emails.</p>
-   <noscript>Turn on JavaScript to preview the email or manage your subscription.</noscript>
+   <p class="terms">Billed monthly in USD until canceled. Cancel anytime.</p>
+   <noscript>Enable JavaScript to subscribe. You can <a href="https://billing.stripe.com/p/login/bJe6oGasYeo3gDqeZzdEs00">manage or cancel</a> without it.</noscript>
   </div>
   <figure>
    <button id="pack" aria-label="Inspect the empty packaging" aria-describedby="caption">
@@ -48,11 +48,11 @@
  <section id="faq" class="faq wrap" aria-labelledby="faq-title">
   <h2 id="faq-title">Fair questions.</h2>
   <div>
-   <details><summary>Wait. What am I buying?</summary><p>A recurring joke. One dollar a month for an email confirming that nothing happened. You can try all twelve months here. Even the packaging is imaginary.</p><button class="link" data-action="sample">Read a sample email</button></details>
-   <details><summary>Is the dollar real?</summary><p id="price-note">Right now, your dollar stays with you. This preview lets you try the proposed $1 USD monthly subscription without paying or signing up.</p></details>
+   <details><summary>Wait. What am I buying?</summary><p>A recurring joke. You get one email confirming nothing happened after each successful payment. The twelve monthly jokes repeat each year. Even the packaging is imaginary.</p><button class="link" data-action="sample">Read a sample email</button></details>
+   <details><summary>Is the dollar real?</summary><p id="price-note">Yes. Stripe charges $1 USD today and $1 each month until you cancel. You’ll confirm the recurring charge on Stripe before you pay.</p></details>
    <details><summary>What if something happens?</summary><p>We’ll look into it. So far the investigation has turned up nothing.</p></details>
-   <details><summary>How do I cancel?</summary><p id="cancel-note">Choose Manage preview, then Cancel preview subscription. No phone call. No exit survey. No one will write you a sad little email.</p><button data-action="manage" class="link">Manage preview</button></details>
-   <details><summary>What happens to my information?</summary><p id="data-note">The preview saves your selected month in this browser. Cancel the preview to clear it. We don’t ask for a name, email address or card.</p></details>
+   <details><summary>How do I cancel?</summary><p id="cancel-note">Choose Manage subscription and enter your checkout email. Open the sign-in link from Stripe, select The Useless Subscription, then choose Cancel plan and confirm. Cancel before your next renewal to stop future payments.</p><a href="https://billing.stripe.com/p/login/bJe6oGasYeo3gDqeZzdEs00" data-action="manage" class="link">Manage subscription</a></details>
+   <details><summary>What happens to my information?</summary><p id="data-note">Stripe handles payments. We use your billing email to deliver the monthly message through Resend. We store an invoice ID and delivery status to prevent duplicates. No marketing list.</p></details>
   </div>
  </section>
 </main>
