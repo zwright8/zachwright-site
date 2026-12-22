@@ -58,6 +58,10 @@
   ],
   "rewrites": [
     {
+      "source": "/useless",
+      "destination": "/useless/index.html"
+    },
+    {
       "source": "/check",
       "destination": "/check/index.html"
     },

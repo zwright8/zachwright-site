@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Useless Subscription — Pay $1. Get nothing.</title>
+<meta name="description" content="Try The Useless Subscription. A monthly email confirming that absolutely nothing happened. Free interactive preview.">
+<link rel="canonical" href="https://zachwright.xyz/useless">
+<meta property="og:title" content="The Useless Subscription — Pay $1. Get nothing.">
+<meta property="og:description" content="A monthly email confirming that absolutely nothing happened. Try the free preview.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zachwright.xyz/useless">
+<meta property="og:image" content="https://zachwright.xyz/useless/nothing.webp">
+<meta name="theme-color" content="#f9f8f2">
+<link rel="icon" href="/useless/mark.svg">
+<link rel="preload" href="/useless/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/useless/style.css">
+<script src="/useless/app.js" type="module"></script>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="/useless" aria-label="Useless home"><img src="/useless/mark.svg" width="44" height="44" alt="">Useless<span>.</span></a>
+ <nav aria-label="Main"><button class="desktop" data-action="sample">Sample email</button><a href="#faq">FAQ</a><button class="outline" data-action="manage">Manage preview</button></nav>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="title">
+  <div class="pitch">
+   <p class="eyebrow">The Useless Subscription</p>
+   <h1 id="title">Pay $1.<br><span>Get nothing.</span></h1>
+   <p class="intro">Every month, we’ll send you one email confirming that absolutely nothing happened.</p>
+   <div class="actions">
+    <button class="primary" data-action="join" disabled>Try the $1 subscription</button>
+    <button class="example" data-action="sample"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>See the email</button>
+   </div>
+   <p class="terms">Free preview. No card, no charges, no emails.</p>
+   <noscript>Turn on JavaScript to preview the email or manage your preview.</noscript>
+  </div>
+  <figure>
+   <button id="pack" aria-label="Inspect the empty packaging" aria-describedby="caption">
+    <img src="/useless/nothing.webp" alt="An empty blue blister pack labeled Nothing, 0% useful" width="1122" height="1402" fetchpriority="high">
+   </button>
+   <figcaption id="caption" aria-live="polite">Packaging also not included.</figcaption>
+  </figure>
+ </section>
+ <div class="band" aria-hidden="true"><div>
+  <span>No perks</span><span>No points</span><span>No exclusive access</span><span>No community</span><span>No shipping</span><span>No webinars</span><span>No perks</span><span>No points</span><span>No exclusive access</span><span>No community</span><span>No shipping</span><span>No webinars</span>
+ </div></div>
+ <section id="faq" class="faq wrap" aria-labelledby="faq-title">
+  <h2 id="faq-title">Fair questions.</h2>
+  <div>
+   <details><summary>Wait. What am I buying?</summary><p>A recurring joke. One dollar a month for an email confirming that nothing happened. You can try all twelve months here. Even the packaging is imaginary.</p><button class="link" data-action="sample">Read a sample email</button></details>
+   <details><summary>Is the dollar real?</summary><p>Right now, your dollar stays with you. This preview lets you try the proposed $1 USD monthly subscription without paying or signing up.</p></details>
+   <details><summary>What if something happens?</summary><p>We’ll look into it. So far the investigation has turned up nothing.</p></details>
+   <details><summary>How do I cancel?</summary><p>Choose Manage preview, then Cancel preview subscription. No phone call. No exit survey. No one will write you a sad little email.</p><button data-action="manage" class="link">Manage preview</button></details>
+   <details><summary>What happens to my information?</summary><p>The preview saves your selected month in this browser. Cancel the preview to clear it. We don’t ask for a name, email address or card.</p></details>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Eryn Lasgalen LLC</span><a href="mailto:zach@erynlasgalen.com?subject=Useless%20Subscription">Get in touch</a></footer>
+<dialog aria-labelledby="dialog-title">
+ <button id="close" aria-label="Close" autofocus>×</button>
+ <div id="panel"></div>
+</dialog>
+</body>
+</html>
