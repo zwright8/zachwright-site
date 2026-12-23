@@ -6,4 +6,4 @@ The visual reference is Palantir.com. Use documentary footage, neutral sans seri
 
 The homepage excerpt comes from [Up the East Coast of North America](https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#eunitedstates_iss_20120129), courtesy of the ISS Crew Earth Observations Facility and NASA Johnson Space Center. The excerpt starts at 12.5 seconds, runs for 19.5 seconds and is resized with a fade at the end. The project photograph comes from Eryn Lasgalen’s homepage assets.
 
-Build the site with `npm run build`. The shared template rebuilds the archive from dated HTML articles. The selected public routes are checked with `npm run check:site`. Keep historical sales and dashboard exports out of the deployment.
+Build the site with `npm run build`. Keep dated articles accessible through existing newsletter links only. Exclude them from navigation and the sitemap, and mark them noindex. The selected public routes are checked with `npm run check:site`. Keep historical sales and dashboard exports out of the deployment.

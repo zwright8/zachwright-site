@@ -22,7 +22,6 @@ const navigation = `
     <a href="/#projects">Selected projects <span>↘</span></a>
     <a href="/work">Live work <span>→</span></a>
     <a href="/check">Repository check <span>→</span></a>
-    <a href="/updates/">Archive <span>→</span></a>
     <a href="https://github.com/zwright8">GitHub <span>↗</span></a>
     <a href="mailto:zach@zachwright.xyz">zach@zachwright.xyz <span>↗</span></a>
   </nav>
@@ -30,7 +29,7 @@ const navigation = `
 const footer = `
 <footer class="site-foot">
   <a class="address" href="mailto:zach@zachwright.xyz">zach@zachwright.xyz ↗</a>
-  <div><a href="/">Zach Wright</a><a href="/#projects">Projects</a><a href="/work">Live work</a><a href="/updates/">Archive</a><a href="https://github.com/zwright8">GitHub ↗</a></div>
+  <div><a href="/">Zach Wright</a><a href="/#projects">Projects</a><a href="/work">Live work</a><a href="https://github.com/zwright8">GitHub ↗</a></div>
   <small>Orbital footage courtesy of the <a href="https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#eunitedstates_iss_20120129">ISS Crew Earth Observations Facility and NASA Johnson Space Center</a>.</small>
 </footer>`;
 
@@ -48,31 +47,24 @@ const posts = readdirSync('updates').filter(file => /^\d{4}-\d{2}-\d{2}\.html$/.
   if (!title || /<(script|iframe|form)\b/i.test(article)) throw Error('Check archive source '+file);
   return {date:file.slice(0,10),path:'updates/'+file,article,title};
 });
-const rows = list => list.map(({date,title,path}) =>
-  `<a class="entry" href="/${path}"><time>${date}</time><span>${title.replace(/^Swarm Daily:\s*/i,'')}</span><span>→</span></a>`
-).join('\n');
-
 export function layout(html) {
   return html.replace('<!-- common -->',common).replace('<!-- navigation -->',navigation)
-    .replace('<!-- footer -->',footer).replace('<!-- recent -->',rows(posts.slice(0,3)));
+    .replace('<!-- footer -->',footer);
 }
 
 function page(path,title,body) {
   return layout(`<!doctype html><html lang="en"><head><!-- common -->
+  <meta name="robots" content="noindex">
   <title>${title} — Zach Wright</title><link rel="canonical" href="${origin}/${path}">
   </head><body><!-- navigation --><main id="main" class="page interior">${body}</main><!-- footer --></body></html>`);
 }
 export const pages = new Map();
 for (const post of posts) {
-  pages.set(post.path, page(post.path,post.title,`<article><div class="byline"><a href="/updates/">← Archive</a><time>${post.date}</time></div>${post.article}</article>`));
+  pages.set(post.path, page(post.path,post.title,`<article><div class="byline"><a href="/">← Home</a><time>${post.date}</time></div>${post.article}</article>`));
 }
-pages.set('updates/index.html',page('updates/','Archive',`
-  <h1>Archive</h1><div class="archive-tools"><p>AI briefings and notes from past projects.</p>
-  <input type="search" id="filter" aria-label="Search the archive" placeholder="Search titles or dates"></div>
-  <p id="none" hidden>No matching posts.</p>${rows(posts)}`));
 pages.set('work/index.html',layout(read('src/templates/work.html')));
 pages.set('404.html',page('404','Page unavailable','<h1>Page unavailable</h1><a class="outline" href="/">Back to the homepage →</a>'));
 pages.set('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['','work','check','updates/',...posts.map(p=>p.path)].map(path=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')}
+${['','work','check'].map(path=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')}
 </urlset>`);

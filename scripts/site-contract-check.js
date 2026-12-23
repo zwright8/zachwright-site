@@ -4,13 +4,15 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "../dist");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
-const routes = ["index.html", "work/index.html", "check/index.html", "updates/index.html"];
+const routes = ["index.html", "work/index.html", "check/index.html"];
 const posts = fs.readdirSync("updates").filter(name => /^\d{4}-\d{2}-\d{2}\.html$/.test(name));
 assert.ok(posts.length >= 150);
 const sitemap = read("sitemap.xml");
-const archive = read("updates/index.html");
+assert.ok(!fs.existsSync(path.join(root,"updates/index.html")));
+assert.doesNotMatch(sitemap, /\/updates\//);
+assert.doesNotMatch(read("llms.txt"), /\/updates\//);
 for (const post of posts) {
-  assert.ok(archive.includes('href="/updates/' + post + '"'), post);
+  assert.match(read("updates/" + post), /<meta name="robots" content="noindex">/, post);
   routes.push("updates/" + post);
 }
 for (const file of [...routes, "404.html"]) {
@@ -20,7 +22,8 @@ for (const file of [...routes, "404.html"]) {
   assert.match(html, /aria-controls="menu"/);
   assert.match(html, /href="\/site.css"/);
   assert.match(html, /href="\/work"/);
-  if (file !== "404.html") {
+  assert.doesNotMatch(html, /href="\/updates\/(?:index\.html)?"|From the archive|Browse the archive/i, file);
+  if (file !== "404.html" && !file.startsWith("updates/")) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
     assert.ok(sitemap.includes("<loc>" + canonical + "</loc>"), file);
   }

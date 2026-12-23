@@ -58,13 +58,3 @@ if (hero) {
   if (location.hash === '#preflight') location.replace('/check');
   if (location.hash === '#work') location.replace('/work');
 }
-const search = document.querySelector('#filter');
-if (search) search.addEventListener('input', () => {
-  const term = search.value.trim().toLowerCase();
-  let count = 0;
-  document.querySelectorAll('.entry').forEach(row => {
-    row.hidden = !row.textContent.toLowerCase().includes(term);
-    if (!row.hidden) count++;
-  });
-  document.querySelector('#none').hidden = count > 0;
-});

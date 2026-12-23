@@ -11,6 +11,16 @@
   ],
   "redirects": [
     {
+      "source": "/updates",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/updates/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/agent-ready-fix-plan/:rest*",
       "destination": "/check",
       "permanent": false
@@ -47,7 +57,7 @@
     },
     {
       "source": "/research/:rest*",
-      "destination": "/updates/",
+      "destination": "/",
       "permanent": false
     },
     {
