@@ -1,3 +1,5 @@
+import { readActivity, lifetime } from './feed.js';
+
 const byId = id => document.getElementById(id);
 const bars = byId('bars');
 const point = byId('point');
@@ -16,6 +18,18 @@ function boundary(i) {
   const step = range === 'hour' ? 60 : 1800;
   return Math.floor(data.sampled / 60) * 60 - (data[range].length - i) * step;
 }
+
+byId('download').addEventListener('click', () => {
+  if (!data) return;
+  const iso = i => new Date(boundary(i) * 1000).toISOString();
+  const rows = data[range].map((count, i) => [iso(i), iso(i + 1), count].join(','));
+  const csv = ['start_utc,end_utc,agent_starts', ...rows].join('\r\n') + '\r\n';
+  const link = document.createElement('a');
+  link.download = 'agent-starts-' + range + '-' + data.sampled + '.csv';
+  link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
 
 function inspect(i, visible = true) {
   if (!data) return;
@@ -93,8 +107,7 @@ bars.addEventListener('keydown', event => {
 });
 
 function freshness() {
-  const age = data && data.now - data.sampled + (Date.now() - received) / 1000;
-  const live = data && !failed && age < 120;
+  const live = data && !failed && Date.now() - received < lifetime(data);
   byId('signal').parentElement.classList.toggle('live', !!live);
   byId('signal').textContent = live ? 'Live' : data ? 'Delayed' : 'Feed unavailable';
   byId('active').textContent = live ? format(data.active) : '—';
@@ -106,16 +119,7 @@ async function refresh() {
   if (document.hidden || loading) return;
   loading = true;
   try {
-    const response = await fetch('https://erynlasgalen.com/api/activity', {
-      cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000)
-    });
-    if (!response.ok) throw Error();
-    const next = await response.json();
-    const valid = n => Number.isSafeInteger(n) && n >= 0;
-    if (!['now','sampled','active','minutes','reports','closed','proposals','counted','passed','total'].every(k => valid(next[k])) ||
-        !Array.isArray(next.hour) || next.hour.length !== 60 || !next.hour.every(valid) ||
-        !Array.isArray(next.day) || next.day.length !== 48 || !next.day.every(valid) ||
-        next.passed > next.total || next.sampled > next.now + 15) throw Error();
+    const next = await readActivity();
     data = next;
     received = Date.now();
     failed = false;

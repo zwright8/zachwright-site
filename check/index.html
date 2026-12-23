@@ -8,10 +8,25 @@
 </head>
 <body>
   <!-- navigation -->
-  <main class="page interior" id="main">
+  <main class="page interior checker" id="main">
+    <p class="eyebrow">Developer tool</p>
     <h1>Repository check</h1>
-    <p class="check-summary">Can a coding agent find the setup instructions, tests and rules for contributing? Check a public GitHub repository in your browser without cloning it or running its code.</p>
+    <p class="check-summary">See what a coding agent can learn from a public GitHub repository without cloning it or running its code.</p>
     <div id="root"></div>
+    <details class="check-guide">
+      <summary>How the score works</summary>
+      <p>The checker looks at the default branch and awards up to 100 points for seven kinds of guidance. Open any result to see the files behind it.</p>
+      <ol>
+        <li>README and setup commands <span>20 points</span></li>
+        <li>Instructions for coding agents <span>20 points</span></li>
+        <li>Environment configuration <span>10 points</span></li>
+        <li>GitHub Actions workflows <span>15 points</span></li>
+        <li>Issue and pull request templates <span>10 points</span></li>
+        <li>Test and verification commands <span>15 points</span></li>
+        <li>Rules for actions that need approval <span>10 points</span></li>
+      </ol>
+      <p>Partial credit is possible. The score measures what the checker can find. It can’t verify that instructions are correct or that tests pass.</p>
+    </details>
     <noscript>Enable JavaScript to run this tool.</noscript>
   </main>
   <!-- footer -->

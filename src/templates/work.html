@@ -12,9 +12,9 @@
 <body>
   <!-- navigation -->
   <main id="main" class="dashboard">
-    <section class="shell overview" aria-labelledby="title">
+    <section class="page overview" aria-labelledby="title">
       <div class="heading">
-        <div><p class="kicker"><a href="https://erynlasgalen.com/">Eryn Lasgalen LLC ↗</a> / Live work</p>
+        <div><p class="eyebrow">Live work</p>
           <h1 id="title">Eryn Lasgalen’s fleet</h1></div>
         <div class="status" role="status"><span id="signal">Awaiting data</span><span id="as-of"></span></div>
       </div>
@@ -39,11 +39,14 @@
           <output id="point" hidden></output>
           <p id="empty">Waiting for the first reading</p>
         </div>
-        <div class="caption"><span id="interval">One bar per minute</span><span>Local time</span></div>
+        <div class="caption">
+          <span><span id="interval">One bar per minute</span> · Local time</span>
+          <button id="download" type="button" aria-label="Download agent starts as CSV">Download CSV</button>
+        </div>
       </section>
     </section>
     <section class="light-surface">
-      <div class="shell operations">
+      <div class="page operations">
         <div class="heading"><h2 class="display">Business operations</h2><p id="counted">All-time totals · Updated hourly</p></div>
         <dl class="outcomes">
           <div><dt>Reports reviewed</dt><dd id="reports">—</dd><dd>Internal reports that passed independent review.</dd></div>
@@ -56,7 +59,7 @@
         </div>
         <details>
           <summary>How the fleet is measured</summary>
-          <p>The fleet reports every 30 seconds. Business totals refresh hourly. Each active agent is one run marked in progress, up to five minutes after it started. Short runs can begin and finish between readings. A delayed reading hides the active count.</p>
+          <p>The <a href="https://erynlasgalen.com/">Eryn Lasgalen</a> fleet reports every 30 seconds. Business totals refresh hourly. Each active agent is one run marked in progress, up to five minutes after it started. Short runs can begin and finish between readings. A delayed reading hides the active count.</p>
           <p>The chart includes every start in the last 60 or 1,440 complete minutes, including reviews, retries and runs that stopped early. Two agents working for one minute each add two agent minutes. The chart rounds combined time to the nearest minute.</p>
           <p>Business totals cover internal work since tracking began in December 2026. A work order can appear at several stages. These numbers do not measure customers, revenue or sales. Website checks count successful responses from Eryn Lasgalen’s homepage and hosting page over the past seven days, at 15-minute intervals. Missed checks are excluded.</p>
           <p>Only aggregate numbers are shared. Work descriptions, files, identities, client relationships and financial details stay private. <a href="https://erynlasgalen.com/api/activity">View the public data</a>.</p>

@@ -38,15 +38,21 @@ for (const file of fs.readdirSync(root, {recursive:true})) {
     assert.doesNotMatch(read(file), /WrightOps|buy\.stripe\.com|paypal\.me|audit-request\.yml/i,file);
   }
 }
+// Fonts, the site mark and controls are referenced by CSS rather than HTML.
+for (const file of ["site.css", "work/dashboard.css"]) {
+  for (const [, url] of read(file).matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
+    assert.ok(fs.existsSync(path.join(root, url)), file + " missing " + url);
+  }
+}
 const home = read("index.html");
 assert.match(home, /"@type":"Person"/);
 assert.match(home, /https:\/\/github.com\/zwright8\/flight-recorder/);
 assert.match(home, /https:\/\/pickyour.ai/);
 assert.match(home, /aria-label="Play background video"/);
-assert.match(read("site.js"), /prefers-reduced-motion/);
+assert.match(read("home.js"), /prefers-reduced-motion/);
 assert.match(read("site.css"), /:focus-visible/);
 assert.match(read("work/index.html"), /Eryn Lasgalen’s fleet/);
-assert.match(read("work/activity.js"), /https:\/\/erynlasgalen.com\/api\/activity/);
+assert.match(read("work/feed.js"), /https:\/\/erynlasgalen.com\/api\/activity/);
 assert.match(read("work/activity.js"), /Feed unavailable/);
 assert.ok(!fs.existsSync(path.join(root,"dashboard-data.json")));
 const config = require("../vercel.json");

@@ -1,47 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <title>Zach Wright — Builder and operator</title>
-  <meta name="description" content="I build and operate software for AI agents. Explore Eryn Lasgalen, Flight Recorder, Pick Your AI, and my public tools.">
-  <link rel="canonical" href="https://zachwright.xyz/">
   <!-- common -->
+  <title>Zach Wright — Builder and operator</title>
+  <meta name="description" content="I run a fleet of AI agents at Eryn Lasgalen and build tools to compare AI systems, trace agent runs and check repositories.">
+  <link rel="canonical" href="https://zachwright.xyz/">
+  <link rel="preload" as="image" href="/media/orbit.jpg" fetchpriority="high">
+  <meta property="og:type" content="profile">
   <meta property="og:title" content="Zach Wright — Builder and operator">
+  <meta property="og:description" content="Explore the AI agents I run at Eryn Lasgalen and the software I build to understand their work.">
   <meta property="og:url" content="https://zachwright.xyz/">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Zach Wright","alternateName":"Zachary Wright","url":"https://zachwright.xyz/","sameAs":["https://github.com/zwright8"],"email":"mailto:zach@zachwright.xyz"}
   </script>
 </head>
 <body class="home">
-  <aside id="notice"><a href="/work">Live work <span> / </span> Inside Eryn Lasgalen’s agent fleet ↗</a>
-    <button aria-label="Dismiss announcement" id="dismiss">×</button>
-  </aside>
   <!-- navigation -->
   <main id="main">
-    <section class="hero">
-      <video id="orbit" muted loop playsinline poster="/media/orbit.jpg" preload="none" aria-hidden="true" data-src="/media/orbit.mp4"></video>
-      <div class="hero-title">
-        <h1>Zach Wright</h1>
-        <p>Builder &amp; operator</p>
+    <section class="hero" aria-labelledby="name">
+      <div class="film-frame">
+        <video id="orbit" muted loop playsinline poster="/media/orbit.jpg" preload="none" aria-hidden="true" data-src="/media/orbit.mp4"></video>
       </div>
-      <a class="down" href="#projects" aria-label="Explore selected projects">↓</a>
-      <button class="play" aria-label="Play background video" hidden></button>
+      <div class="hero-inner page">
+        <div class="hero-title">
+          <p class="eyebrow">Builder &amp; operator</p>
+          <h1 id="name">Zach Wright</h1>
+          <p class="statement">I run a fleet of AI agents at Eryn Lasgalen and build tools to understand how they work.</p>
+          <div class="hero-links">
+            <a class="down" href="#projects">View projects</a>
+            <a class="external" href="https://github.com/zwright8">GitHub</a>
+          </div>
+        </div>
+        <div class="hero-controls">
+          <a class="film-credit" href="https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#eunitedstates_iss_20120129">
+            <span>East Coast, North America</span>
+            <small>NASA / International Space Station</small>
+          </a>
+          <div class="film-controls" role="group" aria-label="Orbital footage" hidden>
+            <button class="play" aria-label="Play background video"></button>
+            <span class="elapsed" aria-hidden="true">00:00</span>
+            <input class="seek" type="range" aria-label="Seek through orbital footage" min="0" max="1" step="0.1" value="0" disabled>
+            <span class="duration" aria-hidden="true"></span>
+            <button class="expand" aria-label="View unobstructed footage" aria-haspopup="dialog"></button>
+          </div>
+        </div>
+      </div>
     </section>
-    <section id="projects" class="page">
+    <dialog class="cinema" aria-label="East Coast, North America, filmed from the International Space Station">
+      <button class="close" aria-label="Close footage" autofocus></button>
+    </dialog>
+    <section id="projects" class="page" aria-labelledby="projects-title">
       <div class="intro">
-        <h2>Selected projects</h2>
-        <p>I run a fleet of AI agents at Eryn Lasgalen. I also build tools to compare AI systems, inspect how agents work and check what they leave behind.</p>
+        <h2 id="projects-title">Selected projects</h2>
+        <a class="external" href="https://github.com/zwright8?tab=repositories">More on GitHub</a>
       </div>
       <a class="feature" href="/work">
         <img src="/media/forest.webp" alt="" width="1440" height="810" loading="lazy">
-        <div><small>01 / Eryn Lasgalen</small><h3>Inside the agent fleet ↗</h3></div>
+        <div class="feature-copy">
+          <small>01 / Operations</small>
+          <h3>Eryn Lasgalen</h3>
+          <p>See when agents start work, how long they run and how many reports they review.</p>
+          <span class="view-work">View live work</span>
+        </div>
+        <div class="fleet-preview" hidden>
+          <div class="spark" aria-hidden="true"></div>
+          <p><span class="run-total"></span> <span>Last hour</span></p>
+        </div>
       </a>
       <div class="project-list">
-        <a href="https://pickyour.ai/"><small>02</small><h3>Pick Your AI</h3><p>Build an AI stack and compare how its parts fit together using illustrative costs and compatibility data.</p><span>↗</span></a>
-        <a href="https://github.com/zwright8/flight-recorder"><small>03</small><h3>Flight Recorder</h3><p>Turn agent runs into traces, scorecards and reports you can inspect before training or deploying a model.</p><span>↗</span></a>
-        <a href="/check"><small>04</small><h3>Repository check</h3><p>See what a coding agent can learn from a public GitHub repository before it touches the code.</p><span>→</span></a>
+        <a href="https://pickyour.ai/">
+          <small>02</small><h3>Pick Your AI</h3>
+          <p>Build an AI stack, check which parts work together and compare estimated costs using sample data.</p>
+        </a>
+        <a href="https://github.com/zwright8/flight-recorder">
+          <small>03</small><h3>Flight Recorder</h3>
+          <p>Follow an agent’s tool calls from start to finish and compare runs with traces and scorecards.</p>
+        </a>
+        <a href="/check">
+          <small>04</small><h3>Repository check</h3>
+          <p>Check whether a coding agent can find setup instructions, tests and contribution rules in a public GitHub repo.</p>
+        </a>
       </div>
     </section>
   </main>
   <!-- footer -->
+  <script type="module" src="/home.js"></script>
 </body>
 </html>

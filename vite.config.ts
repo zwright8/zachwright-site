@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import { pages, layout } from './scripts/pages.mjs';
 
 export default defineConfig({
+  // The public feed accepts browser requests from the production domain only.
+  server: { proxy: { '^/api/activity$': { target: 'https://erynlasgalen.com', changeOrigin: true } } },
   plugins: [react(), {
     name: 'personal-site',
     transformIndexHtml: { order:'pre', handler: html => layout(html) },
