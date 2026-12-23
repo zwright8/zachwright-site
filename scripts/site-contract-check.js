@@ -50,5 +50,8 @@ assert.match(read("work/activity.js"), /https:\/\/erynlasgalen.com\/api\/activit
 assert.match(read("work/activity.js"), /Feed unavailable/);
 assert.ok(!fs.existsSync(path.join(root,"dashboard-data.json")));
 const config = require("../vercel.json");
+for (const source of ["/updates", "/updates/", "/updates/index.html"]) {
+  assert.equal(config.redirects.find(rule => rule.source === source)?.destination, "/", source);
+}
 for (const rule of config.redirects) assert.ok(fs.existsSync(path.join(root,rule.destination,"index.html")));
 console.log("Personal site contract passed for", routes.length, "pages and the 404 page.");
