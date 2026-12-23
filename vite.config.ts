@@ -4,19 +4,13 @@ import { pages, layout } from './scripts/pages.mjs';
 
 export default defineConfig({
   // The public feed accepts browser requests from the production domain only.
-  server: { proxy: {
-    '^/api/activity$': { target: 'https://erynlasgalen.com', changeOrigin: true },
-    '^/referee/v1/check$': {
-      target: 'https://erynlasgalen.com', changeOrigin: true,
-      configure: proxy => proxy.on('proxyReq', request => request.removeHeader('origin'))
-    }
-  } },
+  server: { proxy: { '^/api/activity$': { target: 'https://erynlasgalen.com', changeOrigin: true } } },
   plugins: [react(), {
     name: 'personal-site',
     transformIndexHtml: { order:'pre', handler: html => layout(html) },
     configurePreviewServer(server) {
       server.middlewares.use((req, _res, next) => {
-        req.url = req.url?.replace(/^\/(check|work|referee)(?=\?|$)/, '/$1/index.html');
+        req.url = req.url?.replace(/^\/(check|work)(?=\?|$)/, '/$1/index.html');
         next();
       });
     },

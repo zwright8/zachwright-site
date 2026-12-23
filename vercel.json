@@ -82,10 +82,6 @@
   ],
   "rewrites": [
     {
-      "source": "/referee",
-      "destination": "/referee/index.html"
-    },
-    {
       "source": "/butt-bean",
       "destination": "/butt-bean/index.html"
     },

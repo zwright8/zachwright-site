@@ -3,7 +3,6 @@
 Builder and operator working on AI agents, software tools and independent businesses.
 
 - [Selected projects](https://zachwright.xyz/#projects)
-- [Eryn Referee demonstration](https://zachwright.xyz/referee) — [MCP instructions](https://erynlasgalen.com/referee/llms.txt)
 - [Eryn Lasgalen’s operating fleet](https://zachwright.xyz/work)
 - [Public repository checker](https://zachwright.xyz/check)
 - [GitHub](https://github.com/zwright8)
