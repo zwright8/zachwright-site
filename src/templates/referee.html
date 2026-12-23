@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- common -->
+  <title>Eryn Referee — Agent handoff demo | Zach Wright</title>
+  <meta name="description" content="Change the facts of a fictional software release. See Eryn Referee check a writer and reviewer, then connect your own agent through MCP.">
+  <link rel="canonical" href="https://zachwright.xyz/referee">
+  <meta property="og:title" content="Eryn Referee — Who needs to fix what?">
+  <meta property="og:url" content="https://zachwright.xyz/referee">
+  <link rel="stylesheet" href="/referee/demo.css">
+  <script type="module" src="/referee/demo.js"></script>
+</head>
+<body>
+  <!-- navigation -->
+  <main class="page interior referee" id="main">
+    <p class="eyebrow">Eryn Lasgalen &nbsp; / &nbsp; Agent tools</p>
+    <h1>Eryn Referee</h1>
+    <p class="check-summary">Two agents disagree about a release. Change the facts and see which agent needs to fix what.</p>
+    <div class="experiment">
+      <form id="handoff">
+        <div class="scenario"><h2>Release report</h2><button type="reset" class="reset">Reset</button></div>
+        <div class="statements">
+          <p><span>Writer</span>“Build 42 is live.”</p>
+          <p><span>Reviewer</span><span id="critique">“Send it back. The writer left out the risk note.”</span></p>
+        </div>
+        <fieldset>
+          <legend>Which build does the site report?</legend>
+          <div class="choices">
+            <label><input type="radio" name="reading" value="42" checked><span>Build 42</span></label>
+            <label><input type="radio" name="reading" value="41"><span>Build 41</span></label>
+            <label><input type="radio" name="reading" value="none"><span>Unknown</span></label>
+            <label><input type="radio" name="reading" value="both"><span>Both</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Who must supply the risk note?</legend>
+          <div class="choices">
+            <label><input type="radio" name="owner" value="reviewer" checked><span>Reviewer</span></label>
+            <label><input type="radio" name="owner" value="writer"><span>Writer</span></label>
+          </div>
+        </fieldset>
+        <label class="provide"><input type="checkbox" name="provided">Add the required note and withdraw the objection</label>
+      </form>
+      <section class="verdict" aria-labelledby="decision">
+        <div class="verdict-label"><span>Referee</span><code id="code">—</code></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="decision">Checking the handoff…</h2>
+          <p id="instruction"></p>
+          <div id="findings"></div>
+        </div>
+        <button id="retry" class="outline" hidden>Retry check</button>
+        <details id="trace" hidden>
+          <summary>Inspect the agent exchange</summary>
+          <h3>referee_check · Arguments</h3><pre id="arguments" tabindex="0"></pre>
+          <h3>Result</h3><pre id="result" tabindex="0"></pre>
+        </details>
+        <noscript>Enable JavaScript for the live example.</noscript>
+      </section>
+    </div>
+    <p class="demo-note">This example sends fictional release data to Eryn’s live service. A pass covers the supplied rules only. Independent sign-off is still required.</p>
+    <section class="connect">
+      <div><p class="eyebrow">Streamable HTTP</p><h2>Connect your agent</h2></div>
+      <div>
+        <p>Check for missing evidence, resolve objections and compare revisions. Use public or fictional data only.</p>
+        <div class="remote"><code id="endpoint">https://erynlasgalen.com/referee/mcp</code><button id="copy" hidden>Copy URL</button></div>
+        <a class="external" href="https://erynlasgalen.com/referee">Read the docs and try your own rules</a>
+      </div>
+    </section>
+  </main>
+  <!-- footer -->
+</body>
+</html>

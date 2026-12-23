@@ -4,7 +4,7 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "../dist");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
-const routes = ["index.html", "work/index.html", "check/index.html"];
+const routes = ["index.html", "work/index.html", "check/index.html", "referee/index.html"];
 const posts = fs.readdirSync("updates").filter(name => /^\d{4}-\d{2}-\d{2}\.html$/.test(name));
 assert.ok(posts.length >= 150);
 const sitemap = read("sitemap.xml");
@@ -45,6 +45,8 @@ for (const file of ["site.css", "work/dashboard.css"]) {
   }
 }
 const home = read("index.html");
+assert.match(home, /<a href="\/referee">\s*<small>\d+<\/small><h3>Eryn Referee<\/h3>/);
+assert.match(read("referee/index.html"), /https:\/\/erynlasgalen.com\/referee\/mcp/);
 assert.match(home, /"@type":"Person"/);
 assert.match(home, /https:\/\/github.com\/zwright8\/flight-recorder/);
 assert.match(home, /https:\/\/pickyour.ai/);
