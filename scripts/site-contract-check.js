@@ -56,6 +56,9 @@ assert.match(home, /aria-label="Play background video"/);
 assert.match(read("home.js"), /prefers-reduced-motion/);
 assert.match(read("site.css"), /:focus-visible/);
 assert.match(read("work/index.html"), /Eryn Lasgalen’s fleet/);
+for (const id of ["recent-title", "recent-window", "recent-list", "recent-empty"]) {
+  assert.ok(read("work/index.html").includes('id="' + id + '"'), "Missing recent starts element " + id);
+}
 assert.match(read("work/feed.js"), /https:\/\/erynlasgalen.com\/api\/activity/);
 assert.match(read("work/activity.js"), /Feed unavailable/);
 assert.ok(!fs.existsSync(path.join(root,"dashboard-data.json")));

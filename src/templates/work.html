@@ -20,10 +20,18 @@
       </div>
       <noscript>Enable JavaScript to see current totals, or <a href="https://erynlasgalen.com/api/activity">read the public data</a>.</noscript>
       <dl class="stats">
-        <div><dt>Active agents</dt><dd id="active">—</dd><dd>At last update</dd></div>
+        <div><dt>Active agents</dt><dd id="active">—</dd><dd>Sampled every 30s</dd></div>
         <div><dt>Runs started</dt><dd id="starts">—</dd><dd>Last hour</dd></div>
         <div><dt>Agent minutes</dt><dd id="minutes">—</dd><dd>Last hour</dd></div>
       </dl>
+      <section class="recent" aria-labelledby="recent-title" hidden>
+        <div>
+          <h2 id="recent-title">Recent starts</h2>
+          <p id="recent-window">Last hour · Local time</p>
+        </div>
+        <ol id="recent-list" aria-label="Latest minutes with agent starts, newest first"></ol>
+        <p id="recent-empty" hidden>No starts in these 60 minutes.</p>
+      </section>
       <section class="history" aria-labelledby="history-title">
         <div class="heading">
           <div><h2 id="history-title">Agent starts</h2><p id="summary">Recorded by the Eryn Lasgalen fleet</p></div>
@@ -60,6 +68,7 @@
         <details>
           <summary>How the fleet is measured</summary>
           <p>The <a href="https://erynlasgalen.com/">Eryn Lasgalen</a> fleet reports every 30 seconds. Business totals refresh hourly. Each active agent is one run marked in progress, up to five minutes after it started. Short runs can begin and finish between readings. A delayed reading hides the active count.</p>
+          <p>The Recent starts list shows up to four minutes with activity from the last hour, newest first. It includes short runs that finish between samples. Times are local and only complete minutes count.</p>
           <p>The chart includes every start in the last 60 or 1,440 complete minutes, including reviews, retries and runs that stopped early. Two agents working for one minute each add two agent minutes. The chart rounds combined time to the nearest minute.</p>
           <p>Business totals cover internal work since tracking began in December 2026. A work order can appear at several stages. These numbers do not measure customers, revenue or sales. Website checks count successful responses from Eryn Lasgalen’s homepage and hosting page over the past seven days, at 15-minute intervals. Missed checks are excluded.</p>
           <p>Only aggregate numbers are shared. Work descriptions, files, identities, client relationships and financial details stay private. <a href="https://erynlasgalen.com/api/activity">View the public data</a>.</p>

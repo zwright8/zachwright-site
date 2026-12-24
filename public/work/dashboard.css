@@ -13,6 +13,13 @@ dl > div + div { padding-left: clamp(1rem, 4vw, 4rem); border-left: 1px solid va
 dt { font-size: .94rem; font-weight: 500 }
 dd:first-of-type { font-size: clamp(2.6rem, 4vw, 3.8rem); font-weight: 400; line-height: 1.1; letter-spacing: -.05em; margin: .45rem 0 }
 #active { color: var(--signal) }
+.recent { display: grid; grid-template-columns: 1fr 2fr; align-items: center; padding-block: 1.25rem; border-bottom: 1px solid var(--line) }
+.recent h2 { font-size: 1.2rem; margin-bottom: .35rem }
+.recent p, .recent span { color: var(--muted); font-size: .82rem; line-height: 1.5 }
+#recent-list { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0 }
+#recent-list li { display: grid; gap: .3rem; padding-left: clamp(1rem, 3vw, 3rem); border-left: 1px solid var(--line) }
+#recent-list time { font-size: 1.2rem; color: var(--signal); font-variant-numeric: tabular-nums; letter-spacing: -.03em }
+#recent-empty { padding-left: clamp(1rem, 3vw, 3rem) }
 dd:last-child, #as-of, #summary, .caption, #empty, #counted { color: var(--muted); font-size: .82rem; line-height: 1.55 }
 .history { margin-top: 2.1rem }
 .history h2 { font-size: 1.65rem; letter-spacing: -.03em; margin-bottom: .4rem }
@@ -49,6 +56,13 @@ dd:last-child, #as-of, #summary, .caption, #empty, #counted { color: var(--muted
 summary { padding-block: 1.6rem; cursor: pointer }
 details p { margin-bottom: .9rem; max-width: 80ch }
 @media (max-width: 760px) {
+  .recent { grid-template-columns: 1fr; gap: 1rem }
+  .recent > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem }
+  .recent h2 { margin: 0 }
+  #recent-list li { padding-left: 3vw }
+  #recent-list li:first-child, #recent-empty { padding-left: 0; border: 0 }
+  #recent-list time { font-size: 1.05rem }
+  .recent p, .recent span { font-size: .75rem }
   .overview > .heading, .operations .heading, .checks { flex-direction: column; align-items: start; gap: .75rem }
   .status { align-self: start; display: flex; align-items: center; gap: .25rem .85rem; flex-wrap: wrap; text-align: left; padding: 0 0 0 5px }
   .stats { margin-top: 1.6rem }

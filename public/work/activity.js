@@ -14,9 +14,39 @@ const stamp = seconds => new Date(seconds * 1000).toLocaleString([], {
 });
 let data, received, range = 'hour', index, failed = false, loading = false;
 
+function endOfWindow() {
+  return Math.floor(data.sampled / 60) * 60;
+}
+
 function boundary(i) {
   const step = range === 'hour' ? 60 : 1800;
-  return Math.floor(data.sampled / 60) * 60 - (data[range].length - i) * step;
+  return endOfWindow() - (data[range].length - i) * step;
+}
+
+// Keep short runs visible after they leave the active count. The feed's
+// one-minute buckets end at the last complete minute, even in the day view.
+function recentStarts() {
+  const end = endOfWindow();
+  const items = [];
+  for (let i = data.hour.length - 1; i >= 0 && items.length < 4; i--) {
+    const count = data.hour[i];
+    if (!count) continue;
+    const start = end - (data.hour.length - i) * 60;
+    const item = document.createElement('li');
+    const minute = document.createElement('time');
+    minute.dateTime = new Date(start * 1000).toISOString();
+    minute.textContent = time(start);
+    minute.title = stamp(start);
+    const label = document.createElement('span');
+    label.textContent = format(count) + (count === 1 ? ' start' : ' starts');
+    item.append(minute, label);
+    items.push(item);
+  }
+  const list = byId('recent-list');
+  list.replaceChildren(...items);
+  list.hidden = !items.length;
+  byId('recent-empty').hidden = !!items.length;
+  document.querySelector('.recent').hidden = false;
 }
 
 byId('download').addEventListener('click', () => {
@@ -111,6 +141,10 @@ function freshness() {
   byId('signal').parentElement.classList.toggle('live', !!live);
   byId('signal').textContent = live ? 'Live' : data ? 'Delayed' : 'Feed unavailable';
   byId('active').textContent = live ? format(data.active) : '—';
+  if (data) {
+    byId('recent-title').textContent = live ? 'Recent starts' : 'Last recorded starts';
+    byId('recent-window').textContent = live ? 'Last hour · Local time' : 'Hour ending ' + stamp(endOfWindow());
+  }
   byId('as-of').textContent = data ? 'Updated ' + stamp(data.sampled) : 'Retrying automatically';
   if (!data) byId('empty').textContent = 'No reading available';
 }
@@ -130,6 +164,7 @@ async function refresh() {
       ? format(data.passed) + ' of ' + format(data.total) + ' passed (' +
         (100 * data.passed / data.total).toFixed(1) + '%) · Last 7 days · ' + stamp(data.checked)
       : 'Waiting for the first checks of Eryn’s home and hosting pages.';
+    recentStarts();
     chart();
   } catch { failed = true; }
   finally { loading = false; freshness(); }
