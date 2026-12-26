@@ -4,14 +4,15 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "../dist");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
-const routes = ["index.html", "work/index.html", "check/index.html"];
+const dashboard = "https://erynlasgalen.com/work";
+const routes = ["index.html", "check/index.html"];
 const posts = fs.readdirSync("updates").filter(name => /^\d{4}-\d{2}-\d{2}\.html$/.test(name));
 assert.ok(posts.length >= 150);
 const sitemap = read("sitemap.xml");
 assert.ok(!fs.existsSync(path.join(root,"updates/index.html")));
 assert.doesNotMatch(sitemap, /\/updates\//);
 assert.ok(!fs.existsSync(path.join(root, "referee")));
-for (const file of ["sitemap.xml", "llms.txt", "index.html", "work/index.html", "check/index.html"]) {
+for (const file of ["sitemap.xml", "llms.txt", "index.html", "check/index.html"]) {
   assert.doesNotMatch(read(file), /Eryn Referee|\/referee\b/i, file);
 }
 assert.doesNotMatch(read("llms.txt"), /\/updates\//);
@@ -25,7 +26,8 @@ for (const file of [...routes, "404.html"]) {
   assert.match(html, /mailto:zach@zachwright\.xyz/);
   assert.match(html, /aria-controls="menu"/);
   assert.match(html, /href="\/site.css"/);
-  assert.match(html, /href="\/work"/);
+  assert.ok(html.includes('href="' + dashboard + '"'), file);
+  assert.doesNotMatch(html, /href="(?:https:\/\/zachwright\.xyz)?\/work(?:[/?#"])/, file);
   assert.doesNotMatch(html, /href="\/updates\/(?:index\.html)?"|From the archive|Browse the archive/i, file);
   if (file !== "404.html" && !file.startsWith("updates/")) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
@@ -43,10 +45,8 @@ for (const file of fs.readdirSync(root, {recursive:true})) {
   }
 }
 // Fonts, the site mark and controls are referenced by CSS rather than HTML.
-for (const file of ["site.css", "work/dashboard.css"]) {
-  for (const [, url] of read(file).matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
-    assert.ok(fs.existsSync(path.join(root, url)), file + " missing " + url);
-  }
+for (const [, url] of read("site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
+  assert.ok(fs.existsSync(path.join(root, url)), "site.css missing " + url);
 }
 const home = read("index.html");
 assert.match(home, /"@type":"Person"/);
@@ -55,16 +55,26 @@ assert.match(home, /https:\/\/pickyour.ai/);
 assert.match(home, /aria-label="Play background video"/);
 assert.match(read("home.js"), /prefers-reduced-motion/);
 assert.match(read("site.css"), /:focus-visible/);
-assert.match(read("work/index.html"), /Eryn Lasgalen’s fleet/);
-for (const id of ["recent-title", "recent-window", "recent-list", "recent-empty"]) {
-  assert.ok(read("work/index.html").includes('id="' + id + '"'), "Missing recent starts element " + id);
-}
-assert.match(read("work/feed.js"), /https:\/\/erynlasgalen.com\/api\/activity/);
-assert.match(read("work/activity.js"), /Feed unavailable/);
+assert.ok(!fs.existsSync(path.join(root, "work")));
+assert.doesNotMatch(sitemap, /\/work[<\/]/);
+assert.ok(read("llms.txt").includes(dashboard));
+assert.ok(home.includes('class="feature" href="' + dashboard + '"'));
+assert.ok(read("home.js").includes("location.replace('" + dashboard + "')"));
+assert.match(read("home.js"), /from '\.\/fleet-feed\.js'/);
+assert.match(read("fleet-feed.js"), /https:\/\/erynlasgalen\.com\/api\/activity/);
 assert.ok(!fs.existsSync(path.join(root,"dashboard-data.json")));
 const config = require("../vercel.json");
 for (const source of ["/updates", "/updates/", "/updates/index.html"]) {
   assert.equal(config.redirects.find(rule => rule.source === source)?.destination, "/", source);
 }
-for (const rule of config.redirects) assert.ok(fs.existsSync(path.join(root,rule.destination,"index.html")));
+const moved = ["/work", "/work/", "/work/index.html"];
+for (const source of [...moved, "/dashboard.html", "/ai-agent-cost-reliability-snapshot/:rest*"]) {
+  const rule = config.redirects.find(rule => rule.source === source);
+  assert.equal(rule?.destination, dashboard, source);
+  if (moved.includes(source)) assert.equal(rule.permanent, true, source);
+}
+assert.ok(!config.rewrites.some(rule => moved.includes(rule.source)));
+for (const rule of config.redirects) {
+  if (rule.destination !== dashboard) assert.ok(fs.existsSync(path.join(root,rule.destination,"index.html")));
+}
 console.log("Personal site contract passed for", routes.length, "pages and the 404 page.");

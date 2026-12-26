@@ -19,7 +19,7 @@ const navigation = `
     <button id="toggle" aria-expanded="false" aria-label="Open menu" aria-controls="menu"></button>
     <nav id="menu" aria-label="Main">
       <a href="/#projects">Projects</a>
-      <a href="/work">Live work</a>
+      <a href="https://erynlasgalen.com/work">Live work</a>
       <a href="/check">Repository check</a>
       <a class="external mobile-only" href="https://github.com/zwright8">GitHub</a>
     </nav>
@@ -40,7 +40,7 @@ const footer = `
     </div>
     <div class="foot-links">
       <a class="brand" href="/">Zach Wright</a>
-      <a href="/#projects">Projects</a><a href="/work">Live work</a><a href="/check">Repository check</a>
+      <a href="/#projects">Projects</a><a href="https://erynlasgalen.com/work">Live work</a><a href="/check">Repository check</a>
       <a class="external" href="https://github.com/zwright8">GitHub</a>
     </div>
     <small>Orbital footage courtesy of the <a href="https://eol.jsc.nasa.gov/BeyondThePhotography/CrewEarthObservationsVideos/#eunitedstates_iss_20120129">ISS Crew Earth Observations Facility and NASA Johnson Space Center</a>.</small>
@@ -94,9 +94,8 @@ for (const post of posts) {
       ${post.article.replace(/<h1>Swarm Daily:\s*/i, '<h1>')}
     </article>`));
 }
-pages.set('work/index.html',layout(read('src/templates/work.html')));
 pages.set('404.html',page('404','Page unavailable','<h1>Page unavailable</h1><a class="outline" href="/">Back to the homepage</a>'));
 pages.set('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['','work','check'].map(path=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')}
+${['','check'].map(path=>'<url><loc>'+origin+'/'+path+'</loc></url>').join('\n')}
 </urlset>`);

@@ -11,6 +11,21 @@
   ],
   "redirects": [
     {
+      "source": "/work",
+      "destination": "https://erynlasgalen.com/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "https://erynlasgalen.com/work",
+      "permanent": true
+    },
+    {
+      "source": "/work/index.html",
+      "destination": "https://erynlasgalen.com/work",
+      "permanent": true
+    },
+    {
       "source": "/updates",
       "destination": "/",
       "permanent": false
@@ -47,7 +62,7 @@
     },
     {
       "source": "/ai-agent-cost-reliability-snapshot/:rest*",
-      "destination": "/work",
+      "destination": "https://erynlasgalen.com/work",
       "permanent": false
     },
     {
@@ -67,7 +82,7 @@
     },
     {
       "source": "/dashboard.html",
-      "destination": "/work",
+      "destination": "https://erynlasgalen.com/work",
       "permanent": false
     }
   ],
@@ -92,10 +107,6 @@
     {
       "source": "/check",
       "destination": "/check/index.html"
-    },
-    {
-      "source": "/work",
-      "destination": "/work/index.html"
     }
   ]
 }

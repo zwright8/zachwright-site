@@ -1,7 +1,7 @@
-import { readActivity, lifetime } from './work/feed.js';
+import { readActivity, lifetime } from './fleet-feed.js';
 
 if (location.hash === '#preflight') location.replace('/check');
-if (location.hash === '#work') location.replace('/work');
+if (location.hash === '#work') location.replace('https://erynlasgalen.com/work');
 
 const hero = document.querySelector('.hero');
 const mast = document.querySelector('.mast');

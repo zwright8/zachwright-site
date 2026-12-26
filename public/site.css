@@ -284,7 +284,7 @@ body:has(.cinema[open]) { overflow: hidden }
 
 /* Portfolio */
 .intro { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: var(--section) clamp(36px, 4vw, 70px) }
-.intro h2, .interior h1, .dashboard h1 { font-size: clamp(2.4rem, 4.65vw, 5rem); letter-spacing: -.04em; font-weight: 490 }
+.intro h2, .interior h1 { font-size: clamp(2.4rem, 4.65vw, 5rem); letter-spacing: -.04em; font-weight: 490 }
 .feature {
   display: flex;
   justify-content: space-between;
@@ -346,7 +346,7 @@ time, .byline { font-size: .875rem; font-variant-numeric: tabular-nums; letter-s
 .site-foot a:not(.address, .back-top):hover, .byline a:hover { text-decoration: underline }
 
 /* Reading */
-.interior, .dashboard { padding-top: calc(var(--mast) + clamp(44px, 5.5vw, 94px)); min-height: 68vh }
+.interior { padding-top: calc(var(--mast) + clamp(44px, 5.5vw, 94px)); min-height: 68vh }
 input::placeholder { color: #686f76; opacity: 1 }
 .byline { display: flex; justify-content: space-between; align-items: center }
 article { max-width: 740px; margin: auto; overflow-wrap: anywhere; font-size: clamp(1.05rem, 1.32vw, 1.2rem); line-height: 1.75; letter-spacing: -.01em }
@@ -461,7 +461,7 @@ details[open] summary { --icon: url('/icons/minus.svg') }
   .repo-entry { align-items: stretch }
   .intro { gap: .7rem; padding-bottom: 1.5rem }
   .intro a { padding-block: .5rem; font-size: .9rem }
-  .intro h2, .interior h1, .dashboard h1 { font-size: clamp(2rem, 9.3vw, 3rem) }
+  .intro h2, .interior h1 { font-size: clamp(2rem, 9.3vw, 3rem) }
   .feature { flex-direction: column; align-items: stretch; justify-content: space-between; min-height: 470px; padding: clamp(20px, 5vw, 36px) }
   .feature h3 { font-size: clamp(1.9rem, 8vw, 2.5rem); margin-block: .35em }
   .feature-copy p { font-size: 1rem }

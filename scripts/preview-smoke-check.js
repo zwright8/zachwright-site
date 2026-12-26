@@ -3,7 +3,7 @@ const expectedMarkers = [
     "Builder &amp; operator",
     "https://zachwright.xyz/",
     "https://zachwright.xyz/media/orbit.jpg",
-    'href="/work"',
+    'href="https://erynlasgalen.com/work"',
     'id="projects"'
 ];
 

@@ -3,7 +3,7 @@
 Builder and operator working on AI agents, software tools and independent businesses.
 
 - [Selected projects](https://zachwright.xyz/#projects)
-- [Eryn Lasgalen’s operating fleet](https://zachwright.xyz/work)
+- [Eryn Lasgalen’s operating fleet](https://erynlasgalen.com/work)
 - [Public repository checker](https://zachwright.xyz/check)
 - [GitHub](https://github.com/zwright8)
 
