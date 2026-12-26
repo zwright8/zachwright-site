@@ -66,6 +66,11 @@
       "permanent": false
     },
     {
+      "source": "/ai-agent-cost-reliability-snapshot/:rest*/",
+      "destination": "https://erynlasgalen.com/work",
+      "permanent": false
+    },
+    {
       "source": "/bounty-go-no-go-review/:rest*",
       "destination": "/",
       "permanent": false

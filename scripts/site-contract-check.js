@@ -68,10 +68,11 @@ for (const source of ["/updates", "/updates/", "/updates/index.html"]) {
   assert.equal(config.redirects.find(rule => rule.source === source)?.destination, "/", source);
 }
 const moved = ["/work", "/work/", "/work/index.html"];
-for (const source of [...moved, "/dashboard.html", "/ai-agent-cost-reliability-snapshot/:rest*"]) {
+const snapshot = "/ai-agent-cost-reliability-snapshot/:rest*";
+for (const source of [...moved, "/dashboard.html", snapshot, snapshot + "/"]) {
   const rule = config.redirects.find(rule => rule.source === source);
   assert.equal(rule?.destination, dashboard, source);
-  if (moved.includes(source)) assert.equal(rule.permanent, true, source);
+  assert.equal(rule.permanent, moved.includes(source), source);
 }
 assert.ok(!config.rewrites.some(rule => moved.includes(rule.source)));
 for (const rule of config.redirects) {
